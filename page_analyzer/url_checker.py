@@ -14,6 +14,7 @@ def truncate(text):
 
 def check_url(url):
     response = requests.get(url, timeout=10)
+    response.raise_for_status()
     soup = BeautifulSoup(response.text, 'html.parser')
 
     h1 = soup.h1.get_text(strip=True) if soup.h1 else None
