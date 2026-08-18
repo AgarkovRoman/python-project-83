@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="mb-4 text-2xl font-bold text-slate-800">Сайт: {{ url.name }}</h1>
+        <table data-test="url" class="w-full border-collapse overflow-hidden rounded-md border border-gray-200 bg-white text-left text-sm">
+            <tbody class="divide-y divide-gray-100">
+                <tr>
+                    <th class="w-40 bg-gray-50 px-4 py-2 font-medium text-slate-500">ID</th>
+                    <td class="px-4 py-2">{{ url.id }}</td>
+                </tr>
+                <tr>
+                    <th class="bg-gray-50 px-4 py-2 font-medium text-slate-500">Имя</th>
+                    <td class="px-4 py-2">{{ url.name }}</td>
+                </tr>
+                <tr>
+                    <th class="bg-gray-50 px-4 py-2 font-medium text-slate-500">Дата создания</th>
+                    <td class="px-4 py-2">{{ url.created_at }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

@@ -2,24 +2,36 @@
 
 {% block content %}
     <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <h1 class="text-center text-3xl font-bold text-slate-800 sm:text-4xl">Page Analyzer</h1>
+        <h1 class="text-center text-3xl font-bold text-slate-800 sm:text-4xl">Анализатор страниц</h1>
         <p class="mt-3 text-center text-slate-500">
-            Check whether your pages are SEO-ready
+            Бесплатно проверяйте сайты на SEO пригодность
         </p>
 
-        <form action="{{ url_for('index') }}" method="post" class="mx-auto mt-8 max-w-2xl">
-            <div class="flex flex-col gap-3 sm:flex-row">
+        <form action="{{ url_for('urls_create') }}" method="post" class="mx-auto mt-8 max-w-2xl" novalidate>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
                 <div class="flex-1">
-                    <label for="url" class="sr-only">Website URL</label>
+                    <label for="url" class="sr-only">Адрес сайта</label>
                     <input
                         id="url"
                         name="url"
                         type="text"
+                        value="{{ url or '' }}"
                         placeholder="https://www.example.com"
-                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500"
+                        class="block w-full rounded-md shadow-sm focus:ring-sky-500
+                            {% if errors and errors.url %}
+                                border-rose-500 focus:border-rose-500
+                            {% else %}
+                                border-gray-300 focus:border-sky-500
+                            {% endif %}"
                     >
+                    {% if errors and errors.url %}
+                        <p class="mt-1 text-sm text-rose-600">{{ errors.url }}</p>
+                    {% endif %}
                 </div>
-                <button type="submit" class="rounded-md bg-sky-600 px-6 py-2 font-medium text-white hover:bg-sky-700">Check</button>
+                <button
+                    type="submit"
+                    class="rounded-md bg-sky-600 px-6 py-2 font-medium text-white hover:bg-sky-700"
+                >Запустить проверку</button>
             </div>
         </form>
     </section>

@@ -4,3 +4,4 @@ source $HOME/.local/bin/env
 make install
 npm ci
 npm run build:css
+psql -a -d $DATABASE_URL -f database.sql

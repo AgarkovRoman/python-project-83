@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="mb-4 text-2xl font-bold text-slate-800">Сайты</h1>
+        <table data-test="urls" class="w-full border-collapse overflow-hidden rounded-md border border-gray-200 bg-white text-left text-sm">
+            <thead class="bg-gray-50 text-slate-500">
+                <tr>
+                    <th class="px-4 py-2 font-medium">ID</th>
+                    <th class="px-4 py-2 font-medium">Имя</th>
+                    <th class="px-4 py-2 font-medium">Дата создания</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for url in urls %}
+                    <tr>
+                        <td class="px-4 py-2">{{ url.id }}</td>
+                        <td class="px-4 py-2">
+                            <a href="{{ url_for('urls_show', id=url.id) }}" class="text-sky-600 hover:underline">{{ url.name }}</a>
+                        </td>
+                        <td class="px-4 py-2 text-slate-500">{{ url.created_at }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}
