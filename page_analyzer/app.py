@@ -1,11 +1,13 @@
 import os
 
 import psycopg
+import requests
 from dotenv import load_dotenv
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 from page_analyzer.db import close_connection
 from page_analyzer.repository import UrlCheckRepository, UrlRepository
+from page_analyzer.url_checker import check_url
 from page_analyzer.url_validator import normalize_url, validate_url
 
 load_dotenv()
@@ -65,7 +67,13 @@ def url_checks_create(id):
         abort(404)
 
     try:
-        check_repo.save(id)
+        check_data = check_url(url['name'])
+    except requests.RequestException:
+        flash('Произошла ошибка при проверке', 'danger')
+        return redirect(url_for('urls_show', id=id))
+
+    try:
+        check_repo.save(id, check_data)
         flash('Страница успешно проверена', 'success')
     except psycopg.Error:
         flash('Произошла ошибка при проверке', 'danger')

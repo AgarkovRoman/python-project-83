@@ -56,14 +56,22 @@ class UrlCheckRepository:
             )
             return {row['url_id']: row for row in cur.fetchall()}
 
-    def save(self, url_id):
+    def save(self, url_id, check_data):
         conn = get_connection()
         try:
             with conn.cursor() as cur:
                 cur.execute(
-                    'INSERT INTO url_checks (url_id, created_at) VALUES (%s, %s) '
-                    'RETURNING id',
-                    (url_id, datetime.now(UTC).date()),
+                    'INSERT INTO url_checks '
+                    '(url_id, status_code, h1, title, description, created_at) '
+                    'VALUES (%s, %s, %s, %s, %s, %s) RETURNING id',
+                    (
+                        url_id,
+                        check_data['status_code'],
+                        check_data['h1'],
+                        check_data['title'],
+                        check_data['description'],
+                        datetime.now(UTC).date(),
+                    ),
                 )
                 new_id = cur.fetchone()['id']
             conn.commit()
