@@ -3,7 +3,7 @@
 {% block content %}
     <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <h1 class="mb-4 text-2xl font-bold text-slate-800">Сайт: {{ url.name }}</h1>
-        <table data-test="url" class="w-full border-collapse overflow-hidden rounded-md border border-gray-200 bg-white text-left text-sm">
+        <table data-test="url" class="mb-8 w-full border-collapse overflow-hidden rounded-md border border-gray-200 bg-white text-left text-sm">
             <tbody class="divide-y divide-gray-100">
                 <tr>
                     <th class="w-40 bg-gray-50 px-4 py-2 font-medium text-slate-500">ID</th>
@@ -17,6 +17,40 @@
                     <th class="bg-gray-50 px-4 py-2 font-medium text-slate-500">Дата создания</th>
                     <td class="px-4 py-2">{{ url.created_at }}</td>
                 </tr>
+            </tbody>
+        </table>
+
+        <form method="post" action="{{ url_for('url_checks_create', id=url.id) }}" class="mb-8">
+            <input
+                type="submit"
+                value="Запустить проверку"
+                class="cursor-pointer rounded-md bg-sky-600 px-6 py-2 font-medium text-white hover:bg-sky-700"
+            >
+        </form>
+
+        <h2 class="mb-4 text-xl font-bold text-slate-800">Проверки</h2>
+        <table data-test="checks" class="w-full border-collapse overflow-hidden rounded-md border border-gray-200 bg-white text-left text-sm">
+            <thead class="bg-gray-50 text-slate-500">
+                <tr>
+                    <th class="px-4 py-2 font-medium">ID</th>
+                    <th class="px-4 py-2 font-medium">Код ответа</th>
+                    <th class="px-4 py-2 font-medium">h1</th>
+                    <th class="px-4 py-2 font-medium">title</th>
+                    <th class="px-4 py-2 font-medium">description</th>
+                    <th class="px-4 py-2 font-medium">Дата создания</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for check in checks %}
+                    <tr>
+                        <td class="px-4 py-2">{{ check.id }}</td>
+                        <td class="px-4 py-2">{{ check.status_code or '' }}</td>
+                        <td class="px-4 py-2">{{ check.h1 or '' }}</td>
+                        <td class="px-4 py-2">{{ check.title or '' }}</td>
+                        <td class="px-4 py-2">{{ check.description or '' }}</td>
+                        <td class="px-4 py-2 text-slate-500">{{ check.created_at }}</td>
+                    </tr>
+                {% endfor %}
             </tbody>
         </table>
     </section>

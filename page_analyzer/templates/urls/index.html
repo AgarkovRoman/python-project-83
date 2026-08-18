@@ -8,17 +8,20 @@
                 <tr>
                     <th class="px-4 py-2 font-medium">ID</th>
                     <th class="px-4 py-2 font-medium">Имя</th>
-                    <th class="px-4 py-2 font-medium">Дата создания</th>
+                    <th class="px-4 py-2 font-medium">Последняя проверка</th>
+                    <th class="px-4 py-2 font-medium">Код ответа</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 {% for url in urls %}
+                    {% set last_check = last_checks.get(url.id) %}
                     <tr>
                         <td class="px-4 py-2">{{ url.id }}</td>
                         <td class="px-4 py-2">
                             <a href="{{ url_for('urls_show', id=url.id) }}" class="text-sky-600 hover:underline">{{ url.name }}</a>
                         </td>
-                        <td class="px-4 py-2 text-slate-500">{{ url.created_at }}</td>
+                        <td class="px-4 py-2 text-slate-500">{{ last_check.created_at if last_check else '' }}</td>
+                        <td class="px-4 py-2 text-slate-500">{{ last_check.status_code if last_check else '' }}</td>
                     </tr>
                 {% endfor %}
             </tbody>

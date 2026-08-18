@@ -1,10 +1,11 @@
 import os
 
+import psycopg
 from dotenv import load_dotenv
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 from page_analyzer.db import close_connection
-from page_analyzer.repository import UrlRepository
+from page_analyzer.repository import UrlCheckRepository, UrlRepository
 from page_analyzer.url_validator import normalize_url, validate_url
 
 load_dotenv()
@@ -15,6 +16,7 @@ app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 app.teardown_appcontext(close_connection)
 
 repo = UrlRepository()
+check_repo = UrlCheckRepository()
 
 
 @app.route('/')
@@ -25,7 +27,8 @@ def index():
 @app.route('/urls', methods=['GET'])
 def urls_index():
     urls = repo.get_all()
-    return render_template('urls/index.html', urls=urls)
+    last_checks = check_repo.get_last_checks()
+    return render_template('urls/index.html', urls=urls, last_checks=last_checks)
 
 
 @app.route('/urls', methods=['POST'])
@@ -51,4 +54,20 @@ def urls_show(id):
     url = repo.find_by_id(id)
     if url is None:
         abort(404)
-    return render_template('urls/show.html', url=url)
+    checks = check_repo.find_by_url_id(id)
+    return render_template('urls/show.html', url=url, checks=checks)
+
+
+@app.route('/urls/<int:id>/checks', methods=['POST'])
+def url_checks_create(id):
+    url = repo.find_by_id(id)
+    if url is None:
+        abort(404)
+
+    try:
+        check_repo.save(id)
+        flash('Страница успешно проверена', 'success')
+    except psycopg.Error:
+        flash('Произошла ошибка при проверке', 'danger')
+
+    return redirect(url_for('urls_show', id=id))
