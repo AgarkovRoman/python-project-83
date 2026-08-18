@@ -2,8 +2,12 @@ PORT ?= 8000
 
 install:
 	uv sync
+	npm install
 
-dev:
+build-css:
+	npm run build:css
+
+dev: build-css
 	uv run flask --debug --app page_analyzer:app run
 
 lint:
@@ -12,7 +16,7 @@ lint:
 build:
 	./build.sh
 
-start:
+start: build-css
 	uv run gunicorn -w 5 -b 0.0.0.0:$(PORT) page_analyzer:app
 
 render-start:
